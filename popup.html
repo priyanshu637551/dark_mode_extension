@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Toggle</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        min-width: 200px; /* Set a standard min-width for the body */
+    }
+    .popup{
+        min-width: 188px; 
+        background-color: rgb(227, 194, 249); /* Set initial background color */
+        box-shadow: 0px 4px 4px rgba(0,0,0,0.5);
+        border-radius: 10px;
+        padding: 1rem;
+    }
+    h1{
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    .yellow{
+        color: #650db8;
+    }
+    p{
+        font-size: 0.75rem;
+        font-family: georgia;
+    }
+    .button{
+        background-color: #b9c0f3;
+        position: relative;
+        height: 32px; /* Set height for better circle fit */
+        width: 4rem;
+        transition: 0s;
+        cursor: pointer;
+        margin: 0 auto; /* Center the button */
+        display: block; /* Make it a block element to respect margin auto */
+    }
+    .glowing-border {
+        border: 2px solid #e3cfed;
+        border-radius: 25px;
+    }
+
+    .glowing-border:focus { 
+        outline: none;
+        border-color: #e38bde;
+        box-shadow: 0 0 10px #e38bde;
+    }
+    .half{
+        position: absolute;
+        width: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #650db8;
+    }
+    .half.on-text{
+        left: 5px;
+    }
+    .half.off-text{
+        right: 5px; 
+        text-align: right;
+    }
+    .circle{
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 32px;
+        width: 32px;
+        border-radius: 50%;
+        background-color: rgb(109, 123, 214);
+        pointer-events: none;
+        transition: 0s;
+    }
+    /* Keyframes are kept as you provided */
+    @keyframes transformToBlue{
+        0%{ background-color: #b2dcf8; }
+        100%{ background-color: #8ABFF0; }
+    }
+    @keyframes transformToYellow{
+        0%{ background-color: rgb(172, 225, 252); }
+        100%{ background-color: #e0f0ff; }
+    }
+    @keyframes moveCircleRight{
+        0%{ left: 0; transform: translateX(0); background-color: rgb(188, 161, 220); }
+        100%{ left: 100%; transform: translateX(-100%); background-color: #490cf0; }
+    }
+    @keyframes moveCircleLeft{
+        0%{ left: 100%; transform: translateX(-100%); background-color:#490cf0; }
+        100%{ left: 0; transform: translateX(0); background-color: rgb(188, 161, 220); }
+    }
+</style>
+<body>
+    <div class="popup">
+        <h1><span class="yellow" style="color: #650db8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Theme Change</span></h1>
+        <p>Switch to dark mode to comfort your eyes :)</p>
+
+        <div class="button glowing-border">
+            <div class="half on-text">On</div>
+            <div class="half off-text">Off</div>
+            <div class="circle"></div>
+        </div>
+    </div>
+    <script src="./popup.js"></script>
+</body>
+</html>

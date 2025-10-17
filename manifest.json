@@ -1,0 +1,19 @@
+{
+    "name": "Appearance",
+    "description": "Go from light mode to dark mode and vice versa",
+    "version": "1.0.0",
+    "manifest_version": 3, 
+    "action": { 
+        "default_title": "Appearance Toggle",
+        "default_popup": "popup.html"
+    },
+    "permissions": [ 
+        "scripting",
+        "activeTab",
+        "tabs" 
+    ],
+    "host_permissions": [ 
+        "http://*/*",
+        "https://*/*"
+    ]
+}
